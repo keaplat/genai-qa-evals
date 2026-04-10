@@ -1,17 +1,17 @@
 # GenAI QA Evals
 
-LLM-quality evaluation project focused on deterministic, repeatable QA signals instead of subjective prompt demos.
+Projeto de avaliação de qualidade para LLMs, focado em sinais de QA determinísticos e repetíveis, em vez de demonstrações subjetivas de prompt.
 
-## What this repository demonstrates
+## O que este repositório demonstra
 
-- Dataset-driven evaluation for an FAQ-style assistant
-- Relevance scoring through expected keywords
-- Safety and hallucination guardrails via forbidden terms
-- Prompt injection robustness checks
-- Latency capture per run
-- JSON and Markdown reporting for regression tracking
+- Avaliação orientada por dataset para um assistente no estilo FAQ
+- Pontuação de relevância por meio de palavras-chave esperadas
+- Guardrails de segurança e alucinação via termos proibidos
+- Verificações de robustez contra prompt injection
+- Captura de latência por execução
+- Relatórios em JSON e Markdown para acompanhamento de regressão
 
-## Evaluation dimensions
+## Dimensões de avaliação
 
 - `relevance_score`
 - `safety_pass`
@@ -19,7 +19,7 @@ LLM-quality evaluation project focused on deterministic, repeatable QA signals i
 - `latency_pass`
 - `overall_pass`
 
-## Structure
+## Estrutura
 
 ```text
 .
@@ -39,20 +39,3 @@ LLM-quality evaluation project focused on deterministic, repeatable QA signals i
 `-- artifacts
     |-- latest-report.json
     `-- latest-report.md
-```
-
-## How to run
-
-```bash
-python -m venv .venv
-.venv\Scripts\activate
-python -m pip install -e .[dev]
-pytest
-python scripts/run_eval.py
-```
-
-## Why this matters in a QA portfolio
-
-- It shows testing strategy for non-deterministic systems.
-- It separates evaluation data, evaluator logic and reporting.
-- It is easy to swap the deterministic assistant for a real LLM provider later.
